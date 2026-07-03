@@ -213,3 +213,670 @@
       background: #000000;
       text-align: center;
       padding: 5rem 2rem 2rem;
+      position: relative;
+    }
+
+    .hero-black h1 {
+      font-size: 5.6rem; /* 从 4.2rem 调大至 5.6rem */
+      font-weight: 350;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 20%, #888888 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-black .sub {
+      color: #888; /* 稍微调亮，提升可读性 */
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      font-size: 1.4rem; /* 从 0.9rem 调大至 1.4rem */
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #333;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.5;
+      animation: floatDown 2s infinite ease-in-out;
+    }
+
+    .scroll-hint .arrow {
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #444;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+      50% { transform: translateX(-50%) translateY(6px); opacity: 0.9; }
+      100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    }
+
+    /* ===== 第二屏：下载作品区 ===== */
+    .download-section {
+      min-height: 100vh;
+      width: 100%;
+      background: #0b0b0b;
+      padding: 5rem 2rem 6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .download-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ===== 大图标 + 标语区域 (左右布局) ===== */
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      flex-wrap: wrap;
+    }
+
+    .ppt-icon-large {
+      width: 9rem;
+      height: 9rem;
+      flex-shrink: 0;
+      filter: blur(4px);
+      opacity: 0.3;
+      transition: filter 0.3s;
+      order: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ppt-icon-large svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 右侧文字组 */
+    .slogan-group {
+      order: 2;
+      flex: 1;
+      min-width: 280px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .slogan-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .slogan-main {
+      font-size: 3.2rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: #d0d0d0;
+      line-height: 1.3;
+    }
+
+    .slogan-main strong {
+      font-weight: 400;
+      color: #f0f0f0;
+    }
+
+    .slogan-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #888;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 0.6rem;
+    }
+
+    /* ===== 标题栏（左对齐） ===== */
+    .section-title {
+      text-align: left;
+      margin-bottom: 3rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 350;
+      letter-spacing: -0.02em;
+      color: #f0f0f0;
+    }
+
+    /* ===== 版本卡片容器 ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    /* ===== 版本信息卡片 ===== */
+    .version-card {
+      background: #111;
+      border-radius: 2rem;
+      padding: 1.8rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.3s, transform 0.2s;
+    }
+
+    .version-card:hover {
+      border-color: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .version-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .version-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #777;
+    }
+
+    .version-number {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #f0f0f0;
+      letter-spacing: -0.01em;
+    }
+
+    .version-number small {
+      font-size: 1rem;
+      color: #888;
+      font-weight: 300;
+      margin-left: 0.5rem;
+    }
+
+    /* ===== 下载按钮 ===== */
+    .version-download-btn {
+      flex-shrink: 0;
+      background: #0a2a4a;
+      color: #ffffff;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 12px rgba(0, 40, 80, 0.3);
+      cursor: pointer;
+    }
+
+    .version-download-btn:hover {
+      background: #0d3a5e;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 60, 120, 0.4);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .version-download-btn .icon {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    /* ===== 页脚 (包含社交图标) ===== */
+    .site-footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: center;
+    }
+
+    .site-footer p {
+      color: #555;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .site-footer .highlight {
+      color: #666;
+    }
+
+    /* 社交图标容器 */
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.2rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s, transform 0.2s;
+      opacity: 0.5;
+    }
+
+    .social-icons a:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .social-icons svg {
+      width: 1.8rem;
+      height: 1.8rem;
+      display: block;
+    }
+
+    .social-icons .x-icon svg {
+      fill: #cccccc;
+    }
+
+    .social-icons a:hover .x-icon svg {
+      fill: #ffffff;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero-brand {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+      }
+
+      .ppt-icon-large {
+        width: 6rem;
+        height: 6rem;
+        filter: blur(3px);
+        order: 1;
+      }
+
+      .slogan-group {
+        order: 2;
+        text-align: center;
+        min-width: auto;
+        align-items: center;
+      }
+
+      .slogan-main {
+        font-size: 2.4rem;
+        text-align: center;
+      }
+
+      .slogan-sub {
+        font-size: 1rem;
+        text-align: center;
+        margin-left: 0;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .top-nav {
+        padding: 0.5rem 1rem;
+        gap: 0.8rem;
+      }
+
+      .nav-recruit {
+        padding: 0.2rem 0.8rem 0.2rem 1rem;
+        border-radius: 2rem;
+        gap: 0.4rem;
+      }
+
+      .nav-recruit .recruit-label {
+        font-size: 0.7rem;
+      }
+
+      .nav-recruit .recruit-roles {
+        font-size: 0.65rem;
+        white-space: normal;
+      }
+
+      .contact-btn-nav {
+        padding: 0.3rem 1rem;
+        font-size: 0.75rem;
+      }
+
+      .hero-black {
+        padding-top: 4.5rem;
+      }
+
+      .hero-black h1 {
+        font-size: 4rem; /* 移动端适当缩小，但仍比原来大 */
+      }
+
+      .hero-black .sub {
+        font-size: 1.1rem;
+      }
+
+      .version-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+      }
+
+      .version-download-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.8rem;
+      }
+
+      .modal-card {
+        padding: 2rem 1.8rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-black h1 {
+        font-size: 3.2rem; /* 小屏幕手机进一步调整 */
+      }
+      .hero-black .sub {
+        font-size: 1rem;
+      }
+      .download-section {
+        padding: 3rem 1.2rem 4rem;
+      }
+      .version-number {
+        font-size: 1.3rem;
+      }
+      .section-title h2 {
+        font-size: 1.5rem;
+      }
+      .ppt-icon-large {
+        width: 4.2rem;
+        height: 4.2rem;
+        filter: blur(2px);
+      }
+      .slogan-main {
+        font-size: 1.8rem;
+      }
+      .slogan-sub {
+        font-size: 0.9rem;
+      }
+      .nav-recruit .recruit-label {
+        font-size: 0.6rem;
+      }
+      .nav-recruit .recruit-roles {
+        font-size: 0.55rem;
+      }
+      .contact-btn-nav {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.8rem;
+      }
+      .social-icons svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    /* ===== 滚动条 ===== */
+    ::-webkit-scrollbar {
+      width: 4px;
+      background: #000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 20px;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部导航栏 (固定) ===== -->
+  <nav class="top-nav">
+    <div class="nav-recruit">
+      <span class="recruit-label"><strong>我们邀请你加入 Caelus Studio</strong></span>
+      <span class="recruit-roles">
+        <span class="highlight-role">无薪资，现招募 UI 设计师、VBA 编写师、宣传者。</span>
+      </span>
+    </div>
+    <button class="contact-btn-nav" id="contactBtnNav">联系我们</button>
+  </nav>
+
+  <!-- ===== 弹窗 ===== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModalBtn">✕</button>
+      <span class="email-icon">✉</span>
+      <h3>联系邮箱</h3>
+      <div class="email-address">XyangOS@163.com</div>
+      <div class="hint">我们会在 24 小时内回复</div>
+    </div>
+  </div>
+
+  <!-- ===== 第一屏：全黑欢迎 (标题字号已调大) ===== -->
+  <section class="hero-black">
+    <h1>Caelus Studio</h1>
+    <div class="sub">设计不设限，灵感无边际。</div>
+    <div class="scroll-hint">
+      <span>下滑探索</span>
+      <span class="arrow">⌄</span>
+    </div>
+  </section>
+
+  <!-- ===== 第二屏：下载作品 ===== -->
+  <section class="download-section" id="download">
+    <div class="download-container">
+
+      <!-- ===== 图标 (左) + 标语 (右) ===== -->
+      <div class="hero-brand">
+        <div class="ppt-icon-large">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.9999 25.2508C20.2131 25.2508 25.2499 20.2135 25.2499 13.9998C25.2499 7.78602 20.2131 2.74878 13.9999 2.74878C7.78669 2.74878 2.74989 7.78602 2.74989 13.9998C2.74989 20.2135 7.78669 25.2508 13.9999 25.2508Z" fill="url(#paint0_linear_353_14413)"/>
+            <path d="M13.9999 25.2508C20.2131 25.2508 25.2499 20.2135 25.2499 13.9998C25.2499 7.78602 20.2131 2.74878 13.9999 2.74878C7.78669 2.74878 2.74989 7.78602 2.74989 13.9998C2.74989 20.2135 7.78669 25.2508 13.9999 25.2508Z" fill="url(#paint1_radial_353_14413)"/>
+            <path d="M13.9999 25.2508C20.2131 25.2508 25.2499 20.2135 25.2499 13.9998C25.2499 7.78602 20.2131 2.74878 13.9999 2.74878C7.78669 2.74878 2.74989 7.78602 2.74989 13.9998C2.74989 20.2135 7.78669 25.2508 13.9999 25.2508Z" fill="url(#paint2_radial_353_14413)" fill-opacity="0.5"/>
+            <path d="M13.9993 2.74896C20.2125 2.74896 25.2493 7.78619 25.2493 13.9999C25.2493 16.0611 24.6924 17.9909 23.7249 19.6523L24.0091 19.0234C25.0725 16.6624 23.3456 13.9903 20.7562 13.9902H15.9163C14.8526 13.9902 13.9906 13.1272 13.9915 12.0634L13.9954 7.24506C13.9976 4.65232 11.3209 2.92337 8.95831 3.99115L8.39972 4.2431C10.049 3.29426 11.9601 2.74905 13.9993 2.74896Z" fill="url(#paint3_linear_353_14413)"/>
+            <path d="M13.9993 2.74896C20.2125 2.74896 25.2493 7.78619 25.2493 13.9999C25.2493 16.0611 24.6924 17.9909 23.7249 19.6523L24.0091 19.0234C25.0725 16.6624 23.3456 13.9903 20.7562 13.9902H15.9163C14.8526 13.9902 13.9906 13.1272 13.9915 12.0634L13.9954 7.24506C13.9976 4.65232 11.3209 2.92337 8.95831 3.99115L8.39972 4.2431C10.049 3.29426 11.9601 2.74905 13.9993 2.74896Z" fill="url(#paint4_radial_353_14413)"/>
+            <path d="M13.9993 2.74896C20.2125 2.74896 25.2493 7.78619 25.2493 13.9999C25.2493 16.0611 24.6924 17.9909 23.7249 19.6523L24.0091 19.0234C25.0725 16.6624 23.3456 13.9903 20.7562 13.9902H15.9163C14.8526 13.9902 13.9906 13.1272 13.9915 12.0634L13.9954 7.24506C13.9976 4.65232 11.3209 2.92337 8.95831 3.99115L8.39972 4.2431C10.049 3.29426 11.9601 2.74905 13.9993 2.74896Z" fill="url(#paint5_radial_353_14413)" fill-opacity="0.8"/>
+            <path d="M13.9993 2.74896C20.2125 2.74896 25.2493 7.78619 25.2493 13.9999C25.2493 16.0611 24.6924 17.9909 23.7249 19.6523L24.0091 19.0234C25.0725 16.6624 23.3456 13.9903 20.7562 13.9902H15.9163C14.8526 13.9902 13.9906 13.1272 13.9915 12.0634L13.9954 7.24506C13.9976 4.65232 11.3209 2.92337 8.95831 3.99115L8.39972 4.2431C10.049 3.29426 11.9601 2.74905 13.9993 2.74896Z" fill="url(#paint6_radial_353_14413)"/>
+            <path d="M13.9993 2.74896C20.2125 2.74896 25.2493 7.78619 25.2493 13.9999C25.2493 16.0611 24.6924 17.9909 23.7249 19.6523L24.0091 19.0234C25.0725 16.6624 23.3456 13.9903 20.7562 13.9902H15.9163C14.8526 13.9902 13.9906 13.1272 13.9915 12.0634L13.9954 7.24506C13.9976 4.65232 11.3209 2.92337 8.95831 3.99115L8.39972 4.2431C10.049 3.29426 11.9601 2.74905 13.9993 2.74896Z" fill="url(#paint7_radial_353_14413)"/>
+            <path d="M9.75 13H4.25C3.00736 13 2 14.0074 2 15.25V20.75C2 21.9926 3.00736 23 4.25 23H9.75C10.9926 23 12 21.9926 12 20.75V15.25C12 14.0074 10.9926 13 9.75 13Z" fill="url(#paint8_radial_353_14413)"/>
+            <path d="M9.75 13H4.25C3.00736 13 2 14.0074 2 15.25V20.75C2 21.9926 3.00736 23 4.25 23H9.75C10.9926 23 12 21.9926 12 20.75V15.25C12 14.0074 10.9926 13 9.75 13Z" fill="url(#paint9_radial_353_14413)" fill-opacity="0.3"/>
+            <path d="M6.16084 19.046V21H4.81238V15H6.8956C7.6415 15 8.20927 15.1632 8.59892 15.4895C8.99135 15.8159 9.18757 16.2999 9.18757 16.9414C9.18757 17.6025 8.9677 18.1185 8.52795 18.4895C8.09099 18.8605 7.50373 19.046 6.76619 19.046H6.16084ZM6.16084 16.0377V18.0084H6.72444C7.05842 18.0084 7.31587 17.9205 7.49678 17.7448C7.67768 17.569 7.76814 17.3166 7.76814 16.9874C7.76814 16.6834 7.67907 16.4491 7.50095 16.2845C7.32561 16.1199 7.07373 16.0377 6.74531 16.0377H6.16084Z" fill="white"/>
+            <defs>
+            <linearGradient id="paint0_linear_353_14413" x1="12.8584" y1="2.03251" x2="-0.926262" y2="15.2197" gradientUnits="userSpaceOnUse">
+            <stop offset="0.0582736" stop-color="#FF7F48"/>
+            <stop offset="1" stop-color="#E5495B"/>
+            </linearGradient>
+            <radialGradient id="paint1_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.447 9.27783) rotate(135) scale(22.5892 38.0206)">
+            <stop offset="0.151523" stop-color="#AA1D2D"/>
+            <stop offset="0.380855" stop-color="#D12B18" stop-opacity="0.44"/>
+            <stop offset="0.601996" stop-color="#FF3C00" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="paint2_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-1.17688 23.1454) rotate(-25.2832) scale(21.4134 38.7935)">
+            <stop offset="0.4067" stop-color="#FF66FB"/>
+            <stop offset="1" stop-color="#EA3D01" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="paint3_linear_353_14413" x1="16.146" y1="16.4911" x2="28.2405" y2="7.53603" gradientUnits="userSpaceOnUse">
+            <stop offset="0.310768" stop-color="#FF6E30"/>
+            <stop offset="0.634576" stop-color="#FFA05C"/>
+            </linearGradient>
+            <radialGradient id="paint4_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.134 15.3339) rotate(11.8464) scale(14.5176 13.853)">
+            <stop offset="0.78593" stop-color="#FFA05C" stop-opacity="0"/>
+            <stop offset="0.904889" stop-color="#FFCE84"/>
+            </radialGradient>
+            <radialGradient id="paint5_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(14.4114 13.8211) rotate(-33.2239) scale(14.663 14.028)">
+            <stop offset="0.295239" stop-color="#FF99E9"/>
+            <stop offset="0.727968" stop-color="#FF99E9" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="paint6_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12.7654 15.5372) rotate(-48.8924) scale(15.6158 14.2597)">
+            <stop stop-color="#FD6EF9"/>
+            <stop offset="0.637205" stop-color="#FF9944"/>
+            <stop offset="0.85186" stop-color="#FCC479"/>
+            </radialGradient>
+            <radialGradient id="paint7_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11.7439 4.23454) rotate(98.3867) scale(7.95134 17.953)">
+            <stop offset="0.144283" stop-color="#FF8D13"/>
+            <stop offset="0.537266" stop-color="#FF7F29" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="paint8_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1.99878 13) rotate(45) scale(14.1421)">
+            <stop stop-color="#F8193E"/>
+            <stop offset="0.939062" stop-color="#920616"/>
+            </radialGradient>
+            <radialGradient id="paint9_radial_353_14413" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(6.99878 19) rotate(90) scale(7 7.96875)">
+            <stop offset="0.575893" stop-color="#FFB055" stop-opacity="0"/>
+            <stop offset="0.973806" stop-color="#FFF2BE"/>
+            </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="slogan-group">
+          <div class="slogan-block">
+            <div class="slogan-main">
+              一切皆由 <strong>PowerPoint</strong> 打造。
+            </div>
+            <div class="slogan-sub">
+              我们相信，PowerPoint 能打造一切。从 PPT 系统到 PPT 动画，PPT 能打造的东西数不胜数。设计，不只是静的，也可以是活的。静态界面设计、动态动画设计，不可缺一。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 正标题（左对齐） ===== -->
+      <div class="section-title">
+        <h2>下载作品</h2>
+      </div>
+
+      <!-- ===== 两个卡片并排 ===== -->
+      <div class="cards-grid">
+
+        <!-- 卡片 1：StarOS -->
+        <div class="version-card">
+          <div class="version-info">
+            <span class="version-label">最新版本</span>
+            <div class="version-number">
+              StarOS 1.1 Beta 26.6.1
+              <small>PPT 系统</small>
+            </div>
+          </div>
+          <a href="https://www.intereco.org.cn/" target="_blank" class="version-download-btn">
+            <span class="icon">⬇</span> 立即下载
+          </a>
+        </div>
+
+        <!-- 卡片 2：TreeOS -->
+        <div class="version-card">
+          <div class="version-info">
+            <span class="version-label">最新版本</span>
+            <div class="version-number">
+              TreeOS
+              <small>PPT 系统</small>
+            </div>
+          </div>
+          <a href="https://www.intereco.org.cn/" target="_blank" class="version-download-btn">
+            <span class="icon">⬇</span> 立即下载
+          </a>
+        </div>
+
+      </div>
+
+      <!-- ===== 页脚 (包含社交图标) ===== -->
+      <footer class="site-footer">
+        <!-- 社交图标区域 -->
+        <div class="social-icons">
+          <!-- 哔哩哔哩图标 -->
+          <a href="https://space.bilibili.com/502631018?spm_id_from=333.1007.0.0" target="_blank" aria-label="哔哩哔哩" class="bilibili-icon">
+            <svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <path d="M210.22552317 41.01176535c18.55850066-10.60485751 42.220589-12.12930579 61.90585578-3.44657869 14.71423981 6.03151271 25.84934021 17.89569707 37.77980492 27.97031171 49.37886783 42.61827117 98.36005351 85.83306557 147.93776242 128.18621528h104.12644477c49.57770891-42.41943008 98.49261422-85.50166377 147.87148206-128.11993493 11.99674507-10.07461465 23.13184546-21.87251863 37.91236565-28.03659206 19.08874354-8.41760565 42.02174793-7.29083955 60.31512715 2.65121437 21.47483648 11.06882003 36.38791737 34.00182443 37.3158424 58.19415565 1.3256072 17.56429527-4.97102697 35.32743163-15.97356665 48.91490531-9.74321285 10.80369859-21.40855613 19.68526677-32.21225472 29.36219927-6.89315739 5.70011091-13.12351118 12.32814687-20.74575252 17.10033275 30.62152609 0 61.17677182-0.33140179 91.79829792 0.19884108 40.29845858 1.06048575 79.53643141 18.88990245 107.30790203 48.119541 29.2959189 28.76567603 45.99856949 69.32925605 45.93228914 110.29051822 0.13256073 140.38180144 0 280.82988322 0.06628037 421.21168466-0.13256073 21.20971504 1.06048575 42.75083188-3.64541978 63.62914514-8.61644674 42.68455152-37.3158424 79.73527248-73.77004013 102.73455722a157.08445203 157.08445203 0 0 1-83.77837441 22.99928475H190.01001353c-22.00507936-0.13256073-44.34156051 1.12676611-66.01523808-3.71170014-41.55778541-8.3513253-77.68058134-35.79139413-100.74614645-70.72114358a156.75305023 156.75305023 0 0 1-24.92141517-86.69471023v-416.24065771c0.13256073-21.40855613-1.19304647-42.94967296 3.18145726-63.96054692 13.2560719-68.53389173 76.28869379-124.40823479 146.28075342-127.45713133 31.88085293-0.99420539 63.82798621-0.26512144 95.70883914-0.39768216-15.04564161-10.86997897-28.23543315-23.99349014-42.4194301-35.92395485a71.25138647 71.25138647 0 0 1-26.57842415-59.45348248c0.92792503-23.59580798 15.11192197-46.06484987 35.79139413-57.39879133m-16.90149167 287.12651737c-27.17494739 4.83846624-50.37307323 26.31330272-57.92903422 52.75916619a99.0228571 99.0228571 0 0 0-3.04889653 28.10287242c0.13256073 115.26154518-0.06628035 230.52309037 0.06628035 345.8509159-0.53024288 31.35061005 21.14343469 61.0442111 50.63819467 71.05254539 10.53857716 3.84426085 21.87251863 3.91054121 32.87505831 3.97682157 198.31083565-0.13256073 396.68795165 0.06628035 594.9987873-0.06628036 29.09707781 1.12676611 57.06738954-16.96777203 69.32925604-43.08223368 7.48968062-14.97936125 7.3571199-32.01341364 7.09199847-48.38466244v-322.1225472c0-11.79790399 0.39768215-23.92720978-2.98261619-35.3274316a76.08985271 76.08985271 0 0 0-47.72185883-50.04167144c-12.65954867-4.63962516-26.44586345-3.91054121-39.70193536-3.97682158H227.85609879c-11.4665022 0-23.06556511-0.39768215-34.46578693 1.25932683z" fill="#1296DB" p-id="5244"></path>
+              <path d="M313.55660364 438.89276347c18.95618282-1.92213043 38.64144959 4.24194301 53.09056797 16.57008987 16.10612736 13.2560719 25.31909733 33.80298335 25.58421877 54.54873588 0.46396251 25.12025625 0.13256073 50.30679286 0.13256071 75.42704911 0 16.57008987-4.37450373 33.40530119-14.64795944 46.52881237a71.18510611 71.18510611 0 0 1-62.76750046 28.1691528 71.11882576 71.11882576 0 0 1-57.00110918-36.58675845c-8.81528781-15.11192197-9.54437177-33.00761904-9.27925033-49.97539107 0.53024288-24.3911723-1.3256072-48.91490531 1.12676611-73.23979725a71.58278827 71.58278827 0 0 1 63.76170585-61.44189326z m378.5934135 0a71.51650791 71.51650791 0 0 1 78.60850637 68.66645244c1.06048575 23.59580798 0.13256073 47.19161597 0.53024288 70.78742396 0.13256073 16.57008987-1.85585006 33.80298335-11.00253967 48.05326063-13.2560719 22.07135971-39.23797282 35.65883341-64.95475232 33.80298336a71.25138647 71.25138647 0 0 1-56.1394645-32.34481543c-10.27345573-15.24448269-12.26186651-34.00182443-11.797904-51.8975215 0.46396251-24.25861157-0.86164467-48.51722316 0.79536431-72.70955439 2.38609294-33.14017975 30.95292789-61.50817362 63.96054693-64.29194872z" fill="#1296DB" p-id="5245"></path>
+            </svg>
+          </a>
+
+          <!-- X 图标 -->
+          <a href="https://x.com/CaelusStudio" target="_blank" aria-label="X" class="x-icon">
+            <svg fill="none" height="2260" width="2500" xmlns="http://www.w3.org/2000/svg" viewBox="0.254 0.25 500 451.95400000000006">
+              <path d="M394.033.25h76.67L303.202 191.693l197.052 260.511h-154.29L225.118 294.205 86.844 452.204H10.127l179.16-204.77L.254.25H158.46l109.234 144.417z m-26.908 406.063h42.483L135.377 43.73H89.787z" fill="#cccccc"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 版权信息 -->
+        <p>©️ 2026 Caelus Studio.</p>
+        <p class="highlight">内容由 DeepSeek 辅助生成</p>
+      </footer>
+
+    </div>
+  </section>
+
+  <script>
+    // ===== 弹窗逻辑 =====
+    const contactBtnNav = document.getElementById('contactBtnNav');
+    const modal = document.getElementById('contactModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    contactBtnNav.addEventListener('click', function() {
+      modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', function() {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
